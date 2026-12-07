@@ -72,10 +72,11 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Install pnpm and website dependencies
-        uses: apify/actions/pnpm-install@v1.9.0
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
         with:
           package_json_file: website/package.json
+          run_install: false
 
       - name: Install website dependencies
         working-directory: website
@@ -97,10 +98,11 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Install pnpm and website dependencies
-        uses: apify/actions/pnpm-install@v1.9.0
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
         with:
           package_json_file: website/package.json
+          run_install: false
 
       - name: Install website dependencies
         working-directory: website
