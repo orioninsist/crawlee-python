@@ -588,9 +588,7 @@ class SqlRequestQueueClient(
             request.handled_at = None
             request.retry_count = 0
 
-            state = await self._get_state(session)
-            sequence_number = state.sequence_counter
-            state.sequence_counter += 1
+            sequence_number = next(iter(await self._reserve_sequence_numbers(session, count=1, forefront=False)))
 
             update_stmt = (
                 update(self._ITEM_TABLE)
