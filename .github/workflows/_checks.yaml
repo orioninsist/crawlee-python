@@ -72,16 +72,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
+      - name: Install pnpm and website dependencies
+        uses: apify/actions/pnpm-install@v1.9.0
         with:
-          version: 12.21.0
-          package_json_file: website/package.json
-          run_install: false
-
-      - name: Install website dependencies
-        working-directory: website
-        run: pnpm install --frozen-lockfile
+          working-directory: website
 
       - name: Lint Markdown
         run: pnpm lint:md
@@ -99,16 +93,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
+      - name: Install pnpm and website dependencies
+        uses: apify/actions/pnpm-install@v1.9.0
         with:
-          version: 12.21.0
-          package_json_file: website/package.json
-          run_install: false
-
-      - name: Install website dependencies
-        working-directory: website
-        run: pnpm install --frozen-lockfile
+          working-directory: website
 
       - name: Lint website code
         run: pnpm lint:code
